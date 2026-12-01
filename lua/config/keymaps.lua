@@ -56,9 +56,17 @@ end, { desc = "Clear search register" })
 
 -- Explorer
 -- keymap('n', '<leader>pv', ':Ex<CR>') -- netrw, commented out after getting neotree
+-- Jump to Neovim config directory
 keymap("n", "<leader>vc", function()
-	vim.cmd("cd " .. vim.fn.stdpath("config"))
-end)
+	vim.cmd.cd(vim.fn.stdpath("config"))
+	print("Changed directory to: " .. vim.fn.getcwd())
+end, { desc = "Go to config directory" })
+
+-- Jump back to the previous directory
+keymap("n", "<leader>cv", function()
+	vim.cmd.cd("-")
+	print("Changed directory to: " .. vim.fn.getcwd())
+end, { desc = "Return to previous directory" })
 
 keymap("n", "<leader>rr", function()
 	vim.cmd("split | terminal cargo run")

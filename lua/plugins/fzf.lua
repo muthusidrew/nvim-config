@@ -30,7 +30,7 @@ return {
 				fd_opts = "--type f --hidden --exclude .git --exclude build --exclude install --exclude devel --exclude log",
 			},
 			grep = {
-				rg_opts = "--max-columns=200 --max-filesize=10M --glob '!build/*' --glob '!install/*' --glob '!devel/*' --glob '!log/*' --glob '!*.bag' --glob '!*.db'",
+				rg_opts = '--column --line-number --no-heading --color=always --smart-case --max-columns=200 --max-filesize=10M --glob "!build/*" --glob "!install/*" --glob "!devel/*" --glob "!log/*" --glob "!*.bag" --glob "!*.db" -e',
 				preview = {
 					cmd = "bat",
 					args = "--style=plain --paging=never --wrap=never --line-range=1:100",
