@@ -12,6 +12,7 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.opt.swapfile = false
 vim.opt.winborder = "rounded"
+vim.o.exrc = true
 
 -- Set leader keys
 vim.g.mapleader = " "

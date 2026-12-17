@@ -14,7 +14,9 @@ return {
 				"verible",
 				"tinymist",
 			},
-			automatic_enable = true, -- automatically calls vim.lsp.enable() for installed servers
+			automatic_enable = {
+				exclude = { "rust_analyzer" },
+			}, -- automatically calls vim.lsp.enable() for installed servers
 		},
 	},
 	{
