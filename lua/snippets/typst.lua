@@ -62,7 +62,6 @@ local function in_math()
 		if node:type() == "math" then
 			return true
 		end
-		node = node:parent()
 	end
 	return false
 end
@@ -252,7 +251,6 @@ return {
 	ms("sts", wrap('_"', '"')),
 	ms("sq", wrap("sqrt(", ")")),
 	mr([[(\d)rt]], { t("root("), cap(1), t(", "), i(1), t(")"), i(0) }),
-	ms("//", { t("frac("), i(1), t(", "), i(2), t(")"), i(0) }),
 	ms("ee", wrap("e^(", ")")),
 	ms("invs", { t("^(-1)") }),
 
